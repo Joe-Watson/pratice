@@ -1,11 +1,9 @@
 from django.shortcuts import render
 from django.http import JsonResponse
+from students.models import Student
 
 # Create your views here.
 def studentsView(request):
-    students_list = [
-        {"name": "sai", "age": 20},
-        {"name": "sai", "age": 20},
-        {"name": "sai", "age": 20},
-    ]
+    students_list = list(Student.objects.all().values())
+
     return JsonResponse(students_list,safe=False)
